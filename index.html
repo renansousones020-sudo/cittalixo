@@ -1221,6 +1221,139 @@
         .welcome-password-drawer.open {
             display: block;
         }
+
+        /* Adaptação Completa para Celular e Tablet (Mobile PWA Responsivo) */
+        @media (max-width: 920px) {
+            .map-wrapper {
+                position: static;
+            }
+            #map {
+                height: 360px;
+            }
+            #cards-container,
+            #denuncias-container,
+            #catatreco-container {
+                max-height: none;
+                overflow-y: visible;
+                padding-right: 0;
+            }
+        }
+
+        @media (max-width: 640px) {
+            header {
+                padding: 14px 12px 14px;
+            }
+            .header-top-bar {
+                justify-content: center;
+                gap: 8px;
+            }
+            header h1 {
+                font-size: 1.45rem;
+                width: 100%;
+                order: -1;
+            }
+            header p {
+                font-size: 0.84rem;
+                margin: 6px auto 10px;
+            }
+            .nav-tabs {
+                border-radius: 16px;
+                width: 100%;
+                padding: 6px;
+                gap: 5px;
+            }
+            .tab-btn {
+                flex: 1 1 calc(50% - 6px);
+                padding: 8px 10px;
+                font-size: 0.8rem;
+                text-align: center;
+            }
+            .container {
+                padding: 12px 10px 36px;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+            .stats-grid .stat-card:last-child {
+                grid-column: span 2;
+            }
+            .stat-value {
+                font-size: 1.25rem;
+            }
+            .toolbar {
+                padding: 12px;
+                gap: 10px;
+            }
+            .city-pills,
+            .day-pills {
+                width: 100%;
+                overflow-x: auto;
+                flex-wrap: nowrap;
+                padding-bottom: 4px;
+                -webkit-overflow-scrolling: touch;
+            }
+            .city-pills .pill-btn,
+            .day-pills .pill-btn {
+                flex-shrink: 0;
+            }
+            .filters-row {
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .filters-row select,
+            .filters-row input,
+            .filters-row > .autocomplete-wrap,
+            .filters-row .btn-action {
+                width: 100%;
+                justify-content: center;
+            }
+            #map {
+                height: 300px;
+            }
+            .geocode-bar {
+                flex-direction: column;
+            }
+            .geocode-bar button {
+                width: 100%;
+                justify-content: center;
+            }
+            .stepper-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+            }
+            .step-divider {
+                display: none;
+            }
+            .analytics-grid {
+                grid-template-columns: 1fr;
+            }
+            .welcome-gate-overlay {
+                align-items: flex-start;
+                padding: 12px;
+            }
+            .welcome-gate-card {
+                padding: 22px 16px;
+                border-radius: 16px;
+                margin: auto 0;
+            }
+            .welcome-gate-title {
+                font-size: 1.45rem;
+            }
+            .welcome-gate-subtitle {
+                font-size: 0.86rem;
+                margin-bottom: 16px;
+            }
+            .welcome-roles-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            .welcome-role-box {
+                padding: 14px;
+            }
+        }
     </style>
 </head>
 
