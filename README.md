@@ -49,6 +49,10 @@ Dê **dois cliques** em [`iniciar_servidor.bat`](./iniciar_servidor.bat). Ele in
 - **Documentação Swagger UI**: `http://127.0.0.1:8000/docs`
 - **Health Check**: `http://127.0.0.1:8000/health`
 
+### Configuração (senhas e banco)
+Copie `.env.example` para `.env` (ignorado pelo git) e defina `CITTA_MOD_PASSWORD` e `CITTA_ADMIN_PASSWORD`; o servidor não inicia sem elas.
+Por padrão usa SQLite local. Para PostgreSQL, defina `DATABASE_URL=postgresql://usuario:senha@host:5432/banco`.
+
 ### 3. Suítes de Testes Automatizados
 ```bash
 # Testes de API e Banco SQLite (Pytest + FastAPI TestClient - 7 suítes cobrindo pontos, denúncias + classificação comunitária e cata-treco)

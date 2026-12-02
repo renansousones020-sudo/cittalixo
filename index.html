@@ -2279,19 +2279,9 @@
                 aplicarNivelAcessoNaInterface();
                 fecharModalAcessoPerfil();
             } catch (_) {
-                // Fallback offline se o servidor Python estiver desligado
-                const okMod = (senhaDigitada === 'M0d#CittàLix0!ç26' || senhaDigitada === 'Adm@CittàLix0#ç2026!');
-                const okAdm = (senhaDigitada === 'Adm@CittàLix0#ç2026!');
-                if ((perfilEscolhido === 'moderador' && okMod) || (perfilEscolhido === 'admin' && okAdm)) {
-                    nivelAcessoAtual = perfilEscolhido;
-                    tokenAcessoAtual = encodeURIComponent(senhaDigitada);
-                    jaEntrouNoCitta = true;
-                    aplicarNivelAcessoNaInterface();
-                    fecharModalAcessoPerfil();
-                } else {
-                    fb.style.color = '#dc2626';
-                    fb.textContent = '❌ Senha incorreta para este perfil.';
-                }
+                // Sem servidor não há como validar a senha (nenhuma senha fica no front-end)
+                fb.style.color = '#dc2626';
+                fb.textContent = '❌ Servidor indisponível. Tente novamente em instantes.';
             }
         }
 

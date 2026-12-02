@@ -30,5 +30,8 @@ jobs:
           pip install -r requirements.txt
 
       - name: Executar testes
+        env:
+          CITTA_MOD_PASSWORD: senha-mod-ci
+          CITTA_ADMIN_PASSWORD: senha-adm-ci
         run: |
           python -m pytest

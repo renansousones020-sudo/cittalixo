@@ -7,6 +7,7 @@ import os
 import re
 import sqlite3
 import unicodedata
+import db
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
@@ -14,8 +15,35 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 
 BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = BASE_DIR / "cittalixo.db"
-SENHA_MODERADOR_PADRAO = os.environ.get("CITTA_MOD_PASSWORD", "M0d#CittàLix0!ç26")
-SENHA_ADMIN_PADRAO = os.environ.get("CITTA_ADMIN_PASSWORD", "Adm@CittàLix0#ç2026!")
+
+
+def _carregar_dotenv(caminho: Path) -> None:
+    """Carrega variáveis de um arquivo .env local (ignorado pelo git), sem sobrescrever o ambiente."""
+    if not caminho.is_file():
+        return
+    for linha in caminho.read_text(encoding="utf-8").splitlines():
+        linha = linha.strip()
+        if not linha or linha.startswith("#") or "=" not in linha:
+            continue
+        chave, _, valor = linha.partition("=")
+        os.environ.setdefault(chave.strip(), valor.strip().strip('"').strip("'"))
+
+
+_carregar_dotenv(BASE_DIR / ".env")
+
+
+def _senha_obrigatoria(nome_variavel: str) -> str:
+    valor = os.environ.get(nome_variavel, "").strip()
+    if not valor:
+        raise RuntimeError(
+            f"A variável de ambiente {nome_variavel} não está definida. "
+            "Defina-a no ambiente ou em um arquivo .env (veja .env.example)."
+        )
+    return valor
+
+
+SENHA_MODERADOR_PADRAO = _senha_obrigatoria("CITTA_MOD_PASSWORD")
+SENHA_ADMIN_PADRAO = _senha_obrigatoria("CITTA_ADMIN_PASSWORD")
 
 TOKENS_ADMIN_VALIDOS = {SENHA_ADMIN_PADRAO}
 TOKENS_MODERADOR_VALIDOS = {SENHA_MODERADOR_PADRAO, SENHA_ADMIN_PADRAO}
@@ -974,18 +1002,15 @@ def _row_to_dict(row: sqlite3.Row) -> dict:
     return d
 
 
-def get_db_connection() -> sqlite3.Connection:
-    conn = sqlite3.connect(str(DB_PATH), timeout=15.0)
-    conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA journal_mode=WAL;")
-    conn.execute("PRAGMA synchronous=NORMAL;")
-    conn.create_function("norm_txt", 1, normalizar_texto_sql)
-    return conn
+def get_db_connection():
+    """SQLite local por padrão; PostgreSQL quando DATABASE_URL está definida (ver db.py)."""
+    return db.conectar(str(DB_PATH), normalizar_texto_sql)
 
 
 def init_db() -> None:
     conn = get_db_connection()
     try:
+        db.preparar_funcoes(conn)
         cursor = conn.cursor()
         cursor.execute(
             """
